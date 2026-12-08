@@ -2,8 +2,16 @@
 
 This workspace is dedicated to the user's Debian Linux desktop setup, system configurations, dotfiles, and programming environment setups.
 
-## Organization Rules
-- Organize every topic or setup area into its own clean subfolder (for example: `dotfiles/`, `packages/`, `scripts/`, `editors/`, `window-manager/`, etc.) as the user chooses them.
+## Folder Routing Rules
+Place every file or sub-project inside its matching folder (or create a focused subfolder inside the appropriate category):
+- `dotfiles/` — Shell & CLI configs (`.bashrc`, `.zshrc`, tmux, prompt, terminal).
+- `desktop/` — Debian desktop environment / WM configs, themes, fonts, keybindings, display settings.
+- `editors/` — Editor & IDE setups (Neovim, VS Code, etc.).
+- `packages/` — Debian `apt` / Flatpak package lists and bootstrap install scripts.
+- `scripts/` — Personal helper and automation scripts.
+- `programming/` — Programming toolchains, dev environment configs, and coding utilities.
+
+## Safety & Hygiene Rules
 - Never store private keys, passwords, tokens, or `.env` secrets inside tracked files.
 - Keep `README.md` updated whenever new subfolders or major setups are added.
 
