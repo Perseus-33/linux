@@ -1,0 +1,14 @@
+.agy-statusline.py
+.DS_Store
+Thumbs.db
+*.log
+*.bak
+*.swp
+*.swo
+*~
+.env
+.env.*
+*.key
+*.pem
+id_ed25519*
+id_rsa*
