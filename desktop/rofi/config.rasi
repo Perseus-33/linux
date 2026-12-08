@@ -1,0 +1,95 @@
+/* ==========================================================================
+   Rofi Config · Tokyo Night Sleek Centered Launcher
+   ========================================================================== */
+
+configuration {
+  modi: "drun,window,run";
+  font: "JetBrains Mono 11";
+  show-icons: true;
+  drun-display-format: "{name}";
+  window-format: "{w} · {c} · {t}";
+  disable-history: false;
+  sidebar-mode: false;
+}
+
+* {
+  bg: #1a1b26;
+  bg-alt: #24283b;
+  fg: #c0caf5;
+  fg-muted: #565f89;
+  accent: #7aa2f7;
+  border-col: #2a2e3f;
+
+  background-color: transparent;
+  text-color: @fg;
+  margin: 0;
+  padding: 0;
+  spacing: 0;
+}
+
+window {
+  width: 560px;
+  background-color: @bg;
+  border: 1px;
+  border-color: @accent;
+  border-radius: 6px;
+  padding: 16px;
+}
+
+mainbox {
+  children: [inputbar, listview];
+  spacing: 12px;
+}
+
+inputbar {
+  background-color: @bg-alt;
+  border: 1px;
+  border-color: @border-col;
+  border-radius: 4px;
+  padding: 10px 14px;
+  spacing: 10px;
+  children: [prompt, entry];
+}
+
+prompt {
+  text-color: @accent;
+}
+
+entry {
+  placeholder: "Search apps or windows...";
+  placeholder-color: @fg-muted;
+}
+
+listview {
+  lines: 8;
+  columns: 1;
+  fixed-height: false;
+  scrollbar: false;
+  spacing: 4px;
+}
+
+element {
+  padding: 8px 12px;
+  border-radius: 4px;
+  spacing: 10px;
+}
+
+element normal.normal {
+  background-color: transparent;
+  text-color: @fg;
+}
+
+element selected.normal {
+  background-color: @bg-alt;
+  text-color: @accent;
+  border: 1px;
+  border-color: @accent;
+}
+
+element-icon {
+  size: 20px;
+}
+
+element-text {
+  vertical-align: 0.5;
+}

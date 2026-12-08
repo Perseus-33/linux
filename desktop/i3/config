@@ -1,0 +1,160 @@
+# ==============================================================================
+# ThinkPad T480 · Debian 13 (Trixie) · XFCE 4.20 + i3 Hybrid Config
+# Hyprland-style ergonomics, auto-tiling, gaps, and instant directional focus
+# ==============================================================================
+
+set $mod Mod4
+font pango:JetBrains Mono 10
+
+# ---------- Startup & Compositor ----------
+exec_always --no-startup-id autotiling
+exec_always --no-startup-id picom --config ~/.config/picom/picom.conf -b
+exec_always --no-startup-id sh -c 'if [ -f ~/.config/wallpaper.jpg ]; then feh --bg-fill ~/.config/wallpaper.jpg; else xsetroot -solid "#1a1b26"; fi'
+
+# ---------- Gaps, Borders & Tokyo Night Colors ----------
+default_border pixel 2
+default_floating_border pixel 2
+gaps inner 8
+gaps outer 2
+smart_gaps on
+smart_borders on
+
+# class                 border    backgr    text      indicator child_border
+client.focused          #7aa2f7   #1a1b26   #c0caf5   #7dcfff   #7aa2f7
+client.focused_inactive #2a2e3f   #1a1b26   #a9b1d6   #2a2e3f   #2a2e3f
+client.unfocused        #2a2e3f   #16161e   #565f89   #2a2e3f   #2a2e3f
+client.urgent           #f7768e   #1a1b26   #c0caf5   #f7768e   #f7768e
+client.placeholder      #1a1b26   #1a1b26   #565f89   #1a1b26   #1a1b26
+client.background       #1a1b26
+
+# ---------- Focus & Mouse Behavior (Hyprland Feel) ----------
+focus_follows_mouse yes
+mouse_warping output
+workspace_auto_back_and_forth yes
+floating_modifier $mod
+
+# ---------- Core Apps & Launcher ----------
+bindsym $mod+Return exec --no-startup-id kitty
+bindsym $mod+t exec --no-startup-id kitty
+bindsym $mod+d exec --no-startup-id rofi -show drun
+bindsym $mod+space exec --no-startup-id rofi -show drun
+bindsym $mod+Tab exec --no-startup-id rofi -show window
+bindsym $mod+e exec --no-startup-id thunar
+bindsym $mod+b exec --no-startup-id exo-open --launch WebBrowser
+bindsym $mod+q kill
+
+# ---------- Instant Directional Focus (Vim + Arrows) ----------
+bindsym $mod+h focus left
+bindsym $mod+j focus down
+bindsym $mod+k focus up
+bindsym $mod+l focus right
+
+bindsym $mod+Left focus left
+bindsym $mod+Down focus down
+bindsym $mod+Up focus up
+bindsym $mod+Right focus right
+
+# ---------- Move Windows Cleanly ----------
+bindsym $mod+Shift+h move left
+bindsym $mod+Shift+j move down
+bindsym $mod+Shift+k move up
+bindsym $mod+Shift+l move right
+
+bindsym $mod+Shift+Left move left
+bindsym $mod+Shift+Down move down
+bindsym $mod+Shift+Up move up
+bindsym $mod+Shift+Right move right
+
+# ---------- Direct Window Resize (No Mode Required) ----------
+bindsym $mod+Ctrl+h resize shrink width 40 px or 4 ppt
+bindsym $mod+Ctrl+j resize grow height 40 px or 4 ppt
+bindsym $mod+Ctrl+k resize shrink height 40 px or 4 ppt
+bindsym $mod+Ctrl+l resize grow width 40 px or 4 ppt
+
+bindsym $mod+Ctrl+Left resize shrink width 40 px or 4 ppt
+bindsym $mod+Ctrl+Down resize grow height 40 px or 4 ppt
+bindsym $mod+Ctrl+Up resize shrink height 40 px or 4 ppt
+bindsym $mod+Ctrl+Right resize grow width 40 px or 4 ppt
+
+# ---------- Window Layouts & Floating ----------
+bindsym $mod+f fullscreen toggle
+bindsym $mod+v floating toggle
+bindsym $mod+Shift+space floating toggle
+bindsym $mod+s layout toggle split
+bindsym $mod+w layout tabbed
+
+# ---------- Workspaces (1-9) ----------
+set $ws1 "1"
+set $ws2 "2"
+set $ws3 "3"
+set $ws4 "4"
+set $ws5 "5"
+set $ws6 "6"
+set $ws7 "7"
+set $ws8 "8"
+set $ws9 "9"
+
+# Switch to workspace
+bindsym $mod+1 workspace number $ws1
+bindsym $mod+2 workspace number $ws2
+bindsym $mod+3 workspace number $ws3
+bindsym $mod+4 workspace number $ws4
+bindsym $mod+5 workspace number $ws5
+bindsym $mod+6 workspace number $ws6
+bindsym $mod+7 workspace number $ws7
+bindsym $mod+8 workspace number $ws8
+bindsym $mod+9 workspace number $ws9
+
+# Move window to workspace
+bindsym $mod+Shift+1 move container to workspace number $ws1
+bindsym $mod+Shift+2 move container to workspace number $ws2
+bindsym $mod+Shift+3 move container to workspace number $ws3
+bindsym $mod+Shift+4 move container to workspace number $ws4
+bindsym $mod+Shift+5 move container to workspace number $ws5
+bindsym $mod+Shift+6 move container to workspace number $ws6
+bindsym $mod+Shift+7 move container to workspace number $ws7
+bindsym $mod+Shift+8 move container to workspace number $ws8
+bindsym $mod+Shift+9 move container to workspace number $ws9
+
+# Move window AND follow to workspace (Hyprland feel)
+bindsym $mod+Mod1+1 move container to workspace number $ws1; workspace number $ws1
+bindsym $mod+Mod1+2 move container to workspace number $ws2; workspace number $ws2
+bindsym $mod+Mod1+3 move container to workspace number $ws3; workspace number $ws3
+bindsym $mod+Mod1+4 move container to workspace number $ws4; workspace number $ws4
+bindsym $mod+Mod1+5 move container to workspace number $ws5; workspace number $ws5
+bindsym $mod+Mod1+6 move container to workspace number $ws6; workspace number $ws6
+bindsym $mod+Mod1+7 move container to workspace number $ws7; workspace number $ws7
+bindsym $mod+Mod1+8 move container to workspace number $ws8; workspace number $ws8
+bindsym $mod+Mod1+9 move container to workspace number $ws9; workspace number $ws9
+
+# Quick workspace cycling & back-and-forth
+bindsym $mod+grave workspace back_and_forth
+bindsym $mod+bracketright workspace next
+bindsym $mod+bracketleft workspace prev
+
+# ---------- Scratchpad (Quick Hide / Show Terminal or App) ----------
+bindsym $mod+Shift+minus move scratchpad
+bindsym $mod+minus scratchpad show
+
+# ---------- Screenshots, Lock & Session (XFCE Integrated) ----------
+bindsym Print exec --no-startup-id xfce4-screenshooter -r
+bindsym Shift+Print exec --no-startup-id xfce4-screenshooter -f
+bindsym $mod+Shift+x exec --no-startup-id xflock4
+bindsym $mod+Escape exec --no-startup-id xfce4-session-logout
+
+# ---------- i3 Reload & Restart ----------
+bindsym $mod+Shift+c reload
+bindsym $mod+Shift+r restart
+
+# ---------- XFCE 4.20 Floating & Compatibility Rules ----------
+for_window [class="Xfce4-notifyd"] floating enable, border none
+for_window [class="Xfce4-appfinder"] floating enable
+for_window [class="Xfce4-screenshooter"] floating enable
+for_window [class="Xfce4-settings-manager"] floating enable
+for_window [class="Pavucontrol"] floating enable
+for_window [class="Blueman-manager"] floating enable
+for_window [class="Nm-connection-editor"] floating enable
+for_window [class="Wrapper-2.0"] floating enable, border none
+for_window [window_role="pop-up"] floating enable
+for_window [window_role="task_dialog"] floating enable
+for_window [window_type="dialog"] floating enable
