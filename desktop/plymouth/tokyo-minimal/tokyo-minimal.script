@@ -1,0 +1,119 @@
+# ==============================================================================
+# Tokyo Minimal · Plymouth Boot & Shutdown Script
+# Pure black (#000000) background + subtle Tokyo Night pulse dots & mode label
+# ==============================================================================
+
+Window.SetBackgroundTopColor(0.0, 0.0, 0.0);
+Window.SetBackgroundBottomColor(0.0, 0.0, 0.0);
+
+screen_w = Window.GetWidth();
+screen_h = Window.GetHeight();
+cx = screen_w / 2;
+cy = screen_h / 2;
+
+# Brand title
+title_img = Image.Text("THINKPAD", 0.753, 0.792, 0.961, 1.0, "JetBrains Mono Bold 24");
+title_sprite = Sprite(title_img);
+title_sprite.SetPosition(cx - title_img.GetWidth() / 2, cy - 58, 10);
+
+# Mode subtitle (boot / shutdown / reboot / updates)
+mode = Plymouth.GetMode();
+mode_text = "starting";
+if (mode == "shutdown") {
+  mode_text = "shutting down";
+} else if (mode == "reboot") {
+  mode_text = "restarting";
+} else if (mode == "updates" || mode == "system-upgrade") {
+  mode_text = "updating system";
+} else if (mode == "suspend") {
+  mode_text = "suspending";
+} else if (mode == "resume") {
+  mode_text = "resuming";
+}
+
+sub_img = Image.Text(mode_text, 0.337, 0.373, 0.537, 1.0, "JetBrains Mono 12");
+sub_sprite = Sprite(sub_img);
+sub_sprite.SetPosition(cx - sub_img.GetWidth() / 2, cy + 42, 10);
+
+# 5 minimal Tokyo Night pulse dots
+dot_idle = Image("dot_idle.png");
+dot_active = Image("dot_active.png");
+dot_glow = Image("dot_glow.png");
+
+num_dots = 5;
+dot_spacing = 24;
+dot_size = dot_idle.GetWidth();
+total_w = (num_dots - 1) * dot_spacing + dot_size;
+start_x = cx - total_w / 2;
+dot_y = cy + 6;
+
+for (i = 0; i < num_dots; i++) {
+  dots[i] = Sprite(dot_idle);
+  dots[i].SetPosition(start_x + i * dot_spacing, dot_y, 10);
+}
+
+tick = 0;
+fun refresh_callback() {
+  tick++;
+  # Advance active dot every 10 frames (~5 Hz at 50 FPS)
+  active = Math.Int(tick / 10) % num_dots;
+  prev = (active + num_dots - 1) % num_dots;
+
+  for (i = 0; i < num_dots; i++) {
+    if (i == active) {
+      dots[i].SetImage(dot_glow);
+    } else if (i == prev) {
+      dots[i].SetImage(dot_active);
+    } else {
+      dots[i].SetImage(dot_idle);
+    }
+  }
+}
+Plymouth.SetRefreshFunction(refresh_callback);
+
+# Optional status message (e.g. fsck / systemd notices)
+msg_sprite = Sprite();
+fun message_callback(text) {
+  if (text && text != "") {
+    img = Image.Text(text, 0.663, 0.694, 0.839, 1.0, "JetBrains Mono 11");
+    msg_sprite.SetImage(img);
+    msg_sprite.SetPosition(cx - img.GetWidth() / 2, cy + 78, 10);
+  }
+}
+Plymouth.SetMessageFunction(message_callback);
+
+# Disk encryption / password prompt support
+pw_prompt_sprite = Sprite();
+pw_dots_sprite = Sprite();
+
+fun display_password_callback(prompt, bullets) {
+  p_img = Image.Text(prompt, 0.478, 0.635, 0.969, 1.0, "JetBrains Mono 12");
+  pw_prompt_sprite.SetImage(p_img);
+  pw_prompt_sprite.SetPosition(cx - p_img.GetWidth() / 2, cy + 74, 20);
+  pw_prompt_sprite.SetOpacity(1);
+
+  bullet_str = "";
+  for (i = 0; i < bullets; i++) {
+    bullet_str += "• ";
+  }
+  b_img = Image.Text(bullet_str, 0.753, 0.792, 0.961, 1.0, "JetBrains Mono Bold 14");
+  pw_dots_sprite.SetImage(b_img);
+  pw_dots_sprite.SetPosition(cx - b_img.GetWidth() / 2, cy + 104, 20);
+  pw_dots_sprite.SetOpacity(1);
+}
+Plymouth.SetDisplayPasswordFunction(display_password_callback);
+
+fun display_normal_callback() {
+  pw_prompt_sprite.SetOpacity(0);
+  pw_dots_sprite.SetOpacity(0);
+}
+Plymouth.SetDisplayNormalFunction(display_normal_callback);
+
+fun quit_callback() {
+  title_sprite.SetOpacity(0);
+  sub_sprite.SetOpacity(0);
+  for (i = 0; i < num_dots; i++) {
+    dots[i].SetOpacity(0);
+  }
+}
+Plymouth.SetQuitFunction(quit_callback);

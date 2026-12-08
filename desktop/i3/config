@@ -10,6 +10,7 @@ font pango:JetBrains Mono 10
 exec_always --no-startup-id autotiling
 exec_always --no-startup-id picom --config ~/.config/picom/picom.conf -b
 exec_always --no-startup-id sh -c 'if [ -f ~/.config/wallpaper.jpg ]; then feh --bg-fill ~/.config/wallpaper.jpg; else xsetroot -solid "#1a1b26"; fi'
+exec --no-startup-id ~/projects/linux/scripts/boot-workspace.sh
 
 # ---------- Gaps, Borders & Tokyo Night Colors ----------
 default_border pixel 2

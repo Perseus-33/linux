@@ -1,0 +1,68 @@
+# ==============================================================================
+# Tokyo Minimal · GRUB2 Theme for ThinkPad T480 (1920x1080)
+# Pure black background + crisp Tokyo Night accents
+# ==============================================================================
+
+title-text: ""
+desktop-color: "#000000"
+terminal-font: "JetBrains Mono Regular 16"
+terminal-left: "10%"
+terminal-top: "12%"
+terminal-width: "80%"
+terminal-height: "76%"
+terminal-border: "0"
+
+# Minimal header
++ label {
+  left = 25%
+  top = 22%
+  width = 50%
+  align = "center"
+  text = "THINKPAD T480  ·  DEBIAN"
+  color = "#7aa2f7"
+  font = "JetBrains Mono Bold 20"
+}
+
+# Boot menu
++ boot_menu {
+  left = 25%
+  top = 31%
+  width = 50%
+  height = 42%
+  item_font = "JetBrains Mono Regular 16"
+  item_color = "#a9b1d6"
+  selected_item_font = "JetBrains Mono Bold 16"
+  selected_item_color = "#ffffff"
+  selected_item_pixmap_style = "select_*.png"
+  item_height = 40
+  item_padding = 12
+  item_spacing = 8
+  icon_width = 0
+  icon_height = 0
+  item_icon_space = 0
+  scrollbar = false
+}
+
+# Subtle countdown progress bar
++ progress_bar {
+  id = "__timeout__"
+  left = 35%
+  top = 77%
+  width = 30%
+  height = 4
+  fg_color = "#7aa2f7"
+  bg_color = "#1f2335"
+  border_color = "#1f2335"
+  show_text = false
+}
+
+# Minimal footer hint
++ label {
+  left = 20%
+  top = 83%
+  width = 60%
+  align = "center"
+  text = "↑↓ select   ·   Enter boot   ·   e edit   ·   c console"
+  color = "#565f89"
+  font = "JetBrains Mono Regular 14"
+}

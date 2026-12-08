@@ -7,3 +7,4 @@ xclip
 fonts-jetbrains-mono
 playerctl
 brightnessctl
+btop

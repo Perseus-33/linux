@@ -42,9 +42,13 @@ link_config() {
 
 echo "==> Linking configuration files..."
 link_config "$REPO_ROOT/desktop/i3/config" "$HOME/.config/i3/config"
+link_config "$REPO_ROOT/desktop/i3/workspace-1-layout.json" "$HOME/.config/i3/workspace-1-layout.json"
 link_config "$REPO_ROOT/desktop/rofi/config.rasi" "$HOME/.config/rofi/config.rasi"
 link_config "$REPO_ROOT/desktop/picom/picom.conf" "$HOME/.config/picom/picom.conf"
 link_config "$REPO_ROOT/dotfiles/kitty/kitty.conf" "$HOME/.config/kitty/kitty.conf"
+link_config "$REPO_ROOT/dotfiles/fastfetch/config.jsonc" "$HOME/.config/fastfetch/config.jsonc"
+link_config "$REPO_ROOT/dotfiles/btop/btop.conf" "$HOME/.config/btop/btop.conf"
+link_config "$REPO_ROOT/dotfiles/btop/themes/tokyo-black.theme" "$HOME/.config/btop/themes/tokyo-black.theme"
 
 echo "==> Configuring XFCE 4.20 to use i3 instead of xfwm4..."
 xfconf-query -c xfce4-session -p /sessions/Failsafe/Client0_Command -n -a -t string -s "i3"

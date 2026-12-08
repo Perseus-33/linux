@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Tokyo Minimal
+Description=Pure-black Tokyo Night minimal boot & shutdown splash
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/tokyo-minimal
+ScriptFile=/usr/share/plymouth/themes/tokyo-minimal/tokyo-minimal.script
