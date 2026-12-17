@@ -1,9 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Minimal pure-black Decalius lock screen.
-# Uses i3lock-color (tiny monochrome bar/box in top-right) if installed,
-# otherwise falls back to plain i3lock with the center circle hidden (-u).
+# Pure-black Decalius lock screen with a blood-red password box in the top-right
 LOCK_IMG="$HOME/projects/linux/desktop/wallpapers/decalius-lock.png"
 IMG_ARGS=()
 if [[ -f "$LOCK_IMG" ]]; then
@@ -11,35 +9,35 @@ if [[ -f "$LOCK_IMG" ]]; then
 fi
 
 if command -v i3lock >/dev/null 2>&1; then
-  if i3lock --help 2>&1 | grep -q -- '--bar-indicator'; then
+  if i3lock --version 2>&1 | grep -qi "Raymond Li"; then
     exec i3lock \
       -c 000000 "${IMG_ARGS[@]}" -e \
+      --indicator \
       --bar-indicator \
-      --bar-pos="w-240:24" \
+      --bar-pos="w-220:32" \
       --bar-direction=1 \
-      --bar-total-width=216 \
-      --bar-base-width=24 \
-      --bar-max-height=24 \
-      --bar-periodic-step=12 \
-      --bar-step=12 \
-      --bar-color=000000ff \
-      --keyhl-color=ffffffff \
-      --bshl-color=666666ff \
-      --ringver-color=ffffffaa \
-      --ringwrong-color=888888ff \
-      --verif-color=ffffffff \
-      --wrong-color=ffffffff \
+      --bar-total-width=220 \
+      --bar-base-width=28 \
+      --bar-max-height=28 \
+      --bar-periodic-step=14 \
+      --bar-step=14 \
+      --bar-color=3b0000ff \
+      --keyhl-color=7a0000ff \
+      --bshl-color=1a0000ff \
+      --ringver-color=5c0000ff \
+      --ringwrong-color=990000ff \
+      --verif-color=e0e0e0ff \
+      --wrong-color=cc2222ff \
       --verif-text="..." \
-      --wrong-text="no" \
+      --wrong-text="wrong" \
       --noinput-text="" \
       --lock-text="" \
       --lockfailed-text="fail" \
       --verif-font="JetBrains Mono" \
       --wrong-font="JetBrains Mono" \
-      --verif-size=11 \
-      --wrong-size=11
+      --verif-size=12 \
+      --wrong-size=12
   else
-    # Hide the center circle completely on stock i3lock
     exec i3lock -c 000000 "${IMG_ARGS[@]}" -e -u
   fi
 else

@@ -1,0 +1,82 @@
+/* Minimal pure-black + blood-red GTK3 theme for LightDM GTK Greeter */
+
+* {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    border-radius: 0px;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+window,
+#login_window,
+#content_frame,
+#buttonbox_frame,
+box,
+grid,
+frame {
+    background-color: transparent;
+    background-image: none;
+    border: none;
+    color: #ffffff;
+}
+
+#panel_window {
+    background-color: transparent;
+    min-height: 0px;
+    padding: 0px;
+}
+
+/* Username & Password deeper blood-red boxes */
+entry,
+#user_combobox entry,
+#password_entry {
+    background-color: #3b0000;
+    background-image: none;
+    color: #ffffff;
+    caret-color: #ffffff;
+    border: 1px solid #5c0000;
+    border-radius: 0px;
+    padding: 4px 8px;
+    min-height: 24px;
+    min-width: 196px;
+}
+
+entry:focus,
+#user_combobox entry:focus,
+#password_entry:focus {
+    background-color: #4d0000;
+    border: 1px solid #7a0000;
+}
+
+entry selection {
+    background-color: #7a0000;
+    color: #ffffff;
+}
+
+/* Keep login button subtle and matching */
+button,
+#login_button {
+    background-color: #260000;
+    background-image: none;
+    color: #ffffff;
+    border: 1px solid #5c0000;
+    border-radius: 0px;
+    padding: 3px 10px;
+}
+
+button:hover,
+#login_button:hover {
+    background-color: #4d0000;
+    border-color: #7a0000;
+}
+
+#cancel_button {
+    background-color: #140000;
+    color: #aaaaaa;
+    border: 1px solid #440000;
+}
+
+label {
+    color: #d0d0d0;
+}
