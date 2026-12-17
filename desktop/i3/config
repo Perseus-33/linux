@@ -177,5 +177,3 @@ bar {
     }
 }
 
-# Hide XFCE panel (i3bar replaces it)
-exec_always --no-startup-id sleep 3 && xfce4-panel --quit
