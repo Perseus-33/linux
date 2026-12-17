@@ -1,11 +1,11 @@
 /* ==========================================================================
-   Rofi Config · Tokyo Night Sleek Centered Launcher
+   Rofi Config · Pure Black & White Squared Launcher
    ========================================================================== */
 
 configuration {
   modi: "drun,window,run";
   font: "JetBrains Mono 11";
-  show-icons: true;
+  show-icons: false;
   drun-display-format: "{name}";
   window-format: "{w} · {c} · {t}";
   disable-history: false;
@@ -13,12 +13,11 @@ configuration {
 }
 
 * {
-  bg: #1a1b26;
-  bg-alt: #24283b;
-  fg: #c0caf5;
-  fg-muted: #565f89;
-  accent: #7aa2f7;
-  border-col: #2a2e3f;
+  bg: #000000;
+  fg: #cccccc;
+  fg-muted: #555555;
+  accent: #ffffff;
+  border-col: #333333;
 
   background-color: transparent;
   text-color: @fg;
@@ -28,25 +27,25 @@ configuration {
 }
 
 window {
-  width: 560px;
+  width: 520px;
   background-color: @bg;
   border: 1px;
   border-color: @accent;
-  border-radius: 6px;
-  padding: 16px;
+  border-radius: 0px;
+  padding: 14px;
 }
 
 mainbox {
   children: [inputbar, listview];
-  spacing: 12px;
+  spacing: 10px;
 }
 
 inputbar {
-  background-color: @bg-alt;
+  background-color: @bg;
   border: 1px;
   border-color: @border-col;
-  border-radius: 4px;
-  padding: 10px 14px;
+  border-radius: 0px;
+  padding: 8px 12px;
   spacing: 10px;
   children: [prompt, entry];
 }
@@ -56,7 +55,8 @@ prompt {
 }
 
 entry {
-  placeholder: "Search apps or windows...";
+  text-color: @accent;
+  placeholder: "Search...";
   placeholder-color: @fg-muted;
 }
 
@@ -65,31 +65,25 @@ listview {
   columns: 1;
   fixed-height: false;
   scrollbar: false;
-  spacing: 4px;
+  spacing: 2px;
 }
 
 element {
-  padding: 8px 12px;
-  border-radius: 4px;
-  spacing: 10px;
+  padding: 6px 10px;
+  border-radius: 0px;
 }
 
 element normal.normal {
-  background-color: transparent;
+  background-color: @bg;
   text-color: @fg;
 }
 
 element selected.normal {
-  background-color: @bg-alt;
-  text-color: @accent;
-  border: 1px;
-  border-color: @accent;
-}
-
-element-icon {
-  size: 20px;
+  background-color: @accent;
+  text-color: @bg;
 }
 
 element-text {
   vertical-align: 0.5;
+  text-color: inherit;
 }

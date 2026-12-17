@@ -1,0 +1,64 @@
+[mgr]
+cwd = { fg = "#ffffff", bold = true }
+hovered = { fg = "#000000", bg = "#ffffff", bold = true }
+preview_hovered = { underline = true }
+find_keyword = { fg = "#000000", bg = "#ffffff", bold = true }
+find_position = { fg = "#888888" }
+marker_copied = { fg = "#ffffff", bg = "#ffffff" }
+marker_cut = { fg = "#7a0000", bg = "#7a0000" }
+marker_marked = { fg = "#aaaaaa", bg = "#aaaaaa" }
+marker_selected = { fg = "#ffffff", bg = "#ffffff" }
+count_copied = { fg = "#000000", bg = "#ffffff" }
+count_cut = { fg = "#ffffff", bg = "#7a0000" }
+count_selected = { fg = "#000000", bg = "#cccccc" }
+border_symbol = "│"
+border_style = { fg = "#333333" }
+
+[tabs]
+active = { fg = "#000000", bg = "#ffffff", bold = true }
+inactive = { fg = "#888888", bg = "#000000" }
+
+[mode]
+normal_main = { fg = "#000000", bg = "#ffffff", bold = true }
+normal_alt = { fg = "#ffffff", bg = "#222222" }
+select_main = { fg = "#000000", bg = "#cccccc", bold = true }
+select_alt = { fg = "#cccccc", bg = "#222222" }
+unset_main = { fg = "#ffffff", bg = "#7a0000", bold = true }
+unset_alt = { fg = "#ffffff", bg = "#3b0000" }
+
+[status]
+overall = { fg = "#cccccc", bg = "#000000" }
+sep_left = { open = "", close = "" }
+sep_right = { open = "", close = "" }
+perm_type = { fg = "#888888" }
+perm_read = { fg = "#ffffff" }
+perm_write = { fg = "#cccccc" }
+perm_exec = { fg = "#ffffff", bold = true }
+perm_sep = { fg = "#444444" }
+progress_label = { fg = "#ffffff", bold = true }
+progress_normal = { fg = "#ffffff", bg = "#222222" }
+progress_error = { fg = "#ffffff", bg = "#7a0000" }
+
+[input]
+border = { fg = "#ffffff" }
+title = { fg = "#ffffff", bold = true }
+value = { fg = "#ffffff" }
+selected = { reversed = true }
+
+[pick]
+border = { fg = "#ffffff" }
+active = { fg = "#000000", bg = "#ffffff", bold = true }
+inactive = { fg = "#aaaaaa" }
+
+[confirm]
+border = { fg = "#ffffff" }
+title = { fg = "#ffffff", bold = true }
+body = { fg = "#cccccc" }
+btn_yes = { fg = "#000000", bg = "#ffffff", bold = true }
+btn_no = { fg = "#888888" }
+
+[filetype]
+rules = [
+    { url = "*/", fg = "#ffffff", bold = true },
+    { url = "*", fg = "#cccccc" },
+]

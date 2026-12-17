@@ -9,6 +9,7 @@ font pango:JetBrains Mono 10
 # ---------- Startup & Compositor ----------
 exec_always --no-startup-id autotiling
 exec_always --no-startup-id picom --config ~/.config/picom/picom.conf -b
+exec_always --no-startup-id sh -c 'pkill xfce4-notifyd 2>/dev/null; pkill dunst 2>/dev/null; command -v dunst >/dev/null && dunst &'
 exec_always --no-startup-id sh -c 'if [ -f ~/.config/wallpaper.jpg ]; then feh --bg-fill ~/.config/wallpaper.jpg; else xsetroot -solid "#000000"; fi'
 exec --no-startup-id ~/projects/linux/scripts/boot-workspace.sh
 
@@ -40,7 +41,7 @@ bindsym $mod+t exec --no-startup-id kitty
 bindsym $mod+d exec --no-startup-id rofi -show drun
 bindsym $mod+space exec --no-startup-id rofi -show drun
 bindsym $mod+Tab exec --no-startup-id rofi -show window
-bindsym $mod+e exec --no-startup-id thunar
+bindsym $mod+e exec --no-startup-id kitty -e yazi
 bindsym $mod+b exec --no-startup-id exo-open --launch WebBrowser
 bindsym $mod+q kill
 
