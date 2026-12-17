@@ -13,9 +13,9 @@ Hyprland-inspired auto-tiling (`i3` + `autotiling`), gaps, instant directional f
 
 ## Structure
 
-- [`dotfiles/`](dotfiles/) — Shell & CLI configs ([`kitty/kitty.conf`](dotfiles/kitty/kitty.conf), [`fastfetch/config.jsonc`](dotfiles/fastfetch/config.jsonc), [`btop/btop.conf`](dotfiles/btop/btop.conf)).
+- [`dotfiles/`](dotfiles/) — Shell & CLI configs ([`kitty/kitty.conf`](dotfiles/kitty/kitty.conf), [`fastfetch/config.jsonc`](dotfiles/fastfetch/config.jsonc), [`btop/btop.conf`](dotfiles/btop/btop.conf), [`music/`](dotfiles/music/) MPD + rmpc).
 - [`desktop/`](desktop/) — Desktop WM, launcher, compositor, boot/shutdown themes, and cheatsheet ([`i3/config`](desktop/i3/config), [`i3/workspace-1-layout.json`](desktop/i3/workspace-1-layout.json), [`rofi/config.rasi`](desktop/rofi/config.rasi), [`picom/picom.conf`](desktop/picom/picom.conf), [`grub/tokyo-minimal/`](desktop/grub/tokyo-minimal/theme.txt), [`plymouth/tokyo-minimal/`](desktop/plymouth/tokyo-minimal/tokyo-minimal.script), [`CHEATSHEET.md`](desktop/CHEATSHEET.md)).
 - [`editors/`](editors/) — Editor & IDE setups (Neovim, VS Code, etc.).
 - [`packages/`](packages/) — Debian `apt` package lists ([`desktop-i3.txt`](packages/desktop-i3.txt)).
-- [`scripts/`](scripts/) — Setup and rollback scripts ([`install-i3-xfce.sh`](scripts/install-i3-xfce.sh), [`install-boot-theme.sh`](scripts/install-boot-theme.sh), [`boot-workspace.sh`](scripts/boot-workspace.sh), [`restore-xfwm4.sh`](scripts/restore-xfwm4.sh)).
+- [`scripts/`](scripts/) — Setup and rollback scripts ([`install-i3-xfce.sh`](scripts/install-i3-xfce.sh), [`install-boot-theme.sh`](scripts/install-boot-theme.sh), [`boot-workspace.sh`](scripts/boot-workspace.sh), [`restore-xfwm4.sh`](scripts/restore-xfwm4.sh), [`setup-music.sh`](scripts/setup-music.sh)).
 - [`programming/`](programming/) — Programming toolchains, dev environment configs, and coding utilities.
