@@ -1,0 +1,1 @@
+@-moz-document url-prefix(about:), url-prefix(moz-extension:) { :root { --in-content-page-background:#000 !important; --in-content-page-color:#ddd !important; --in-content-box-background:#0a0a0a !important; } body { background:#000 !important; } }

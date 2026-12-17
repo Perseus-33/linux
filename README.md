@@ -19,3 +19,8 @@ Hyprland-inspired auto-tiling (`i3` + `autotiling`), gaps, instant directional f
 - [`packages/`](packages/) — Debian `apt` package lists ([`desktop-i3.txt`](packages/desktop-i3.txt)).
 - [`scripts/`](scripts/) — Setup and rollback scripts ([`install-i3-xfce.sh`](scripts/install-i3-xfce.sh), [`install-boot-theme.sh`](scripts/install-boot-theme.sh), [`boot-workspace.sh`](scripts/boot-workspace.sh), [`restore-xfwm4.sh`](scripts/restore-xfwm4.sh), [`setup-music.sh`](scripts/setup-music.sh)).
 - [`programming/`](programming/) — Programming toolchains, dev environment configs, and coding utilities.
+
+## Black & White Desktop
+- i3: 1px borders, small gaps, black/white colours, bottom->top i3bar with MPD now-playing (desktop/i3status, scripts/i3status-mpd.sh); XFCE panel is quit on login.
+- LibreWolf: dark theme + tuned prefs (dotfiles/librewolf, symlink user.js and chrome/ into the profile).
+- Wallpaper: desktop/wallpapers/decalius.jpg
