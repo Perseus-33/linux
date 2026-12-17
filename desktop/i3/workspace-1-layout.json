@@ -7,7 +7,7 @@
     "nodes": [
         {
             "border": "pixel",
-            "current_border_width": 2,
+            "current_border_width": 1,
             "floating": "auto_off",
             "name": "System",
             "percent": 0.46,
@@ -21,14 +21,14 @@
         },
         {
             "border": "pixel",
-            "current_border_width": 2,
+            "current_border_width": 1,
             "floating": "auto_off",
-            "name": "Monitor",
+            "name": "Music",
             "percent": 0.54,
             "swallows": [
                 {
                     "class": "^kitty$",
-                    "instance": "^boot-btop$"
+                    "instance": "^boot-rmpc$"
                 }
             ],
             "type": "con"
@@ -38,7 +38,7 @@
 
 {
     "border": "pixel",
-    "current_border_width": 2,
+    "current_border_width": 1,
     "floating": "auto_off",
     "name": "Antigravity",
     "percent": 0.58,

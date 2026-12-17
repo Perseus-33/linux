@@ -2,8 +2,8 @@
 set -euo pipefail
 
 # Open the 3-Kitty boot workspace on Workspace 1:
-#   Top-left:    fastfetch (classic minimal) + interactive shell
-#   Bottom-left: btop (pure-black Tokyo Night live system/thermal/battery monitor)
+#   Top-left:    fastfetch (wallpaper logo) + interactive shell
+#   Bottom-left: rmpc (MPD music player)
 #   Right (big): Antigravity CLI (agy)
 
 LAYOUT_FILE="$HOME/.config/i3/workspace-1-layout.json"
@@ -30,9 +30,9 @@ i3-msg "workspace number 1; layout splith; append_layout $LAYOUT_FILE" >/dev/nul
 kitty --class kitty --name boot-fastfetch --title "System" \
   bash -lc 'fastfetch; exec bash -i' >/dev/null 2>&1 &
 
-# Bottom-left: live ThinkPad system/thermal/battery monitor (drops to shell on quit)
-kitty --class kitty --name boot-btop --title "Monitor" \
-  bash -lc 'if command -v btop >/dev/null 2>&1; then btop; else htop; fi; exec bash -i' >/dev/null 2>&1 &
+# Bottom-left: rmpc music player (drops to shell on quit)
+kitty --class kitty --name boot-rmpc --title "Music" \
+  bash -lc 'export PATH="$HOME/.local/bin:$PATH"; if command -v rmpc >/dev/null 2>&1; then rmpc; else echo "rmpc not found in PATH"; fi; exec bash -i' >/dev/null 2>&1 &
 
 # Right (big): Antigravity CLI
 kitty --class kitty --name boot-agy --title "Antigravity" \
