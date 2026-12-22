@@ -1,26 +1,53 @@
-# Debian Linux Desktop Setup
+# NixOS ThinkPad T480 — Niri Monochrome Setup
 
-Personal Debian 13 (Trixie) ThinkPad T480 desktop configuration, dotfiles, scripts, and programming environment setups.
+Minimal, bloat-free **NixOS (Flakes + Home Manager)** configuration for a **Lenovo ThinkPad T480** (`i5-8350U`, Intel UHD 620, dual battery) running **Niri** on Wayland with a pure `#000000` black & white Decalius aesthetic.
 
-## ThinkPad T480 XFCE + i3 Hybrid & Multi-Terminal Kitty Setup
-Hyprland-inspired auto-tiling (`i3` + `autotiling`), gaps, instant directional focus (`Super + h/j/k/l` or Arrows), Rofi app/window switcher, lightweight Picom compositor, and multi-pane/tab Kitty terminal workflow while keeping the XFCE panel and ThinkPad hardware controls.
-
-- **Install:** `~/projects/linux/scripts/install-i3-xfce.sh` (add `--live` to switch immediately without logging out)
-- **Boot & Shutdown Themes (GRUB + Plymouth):** `sudo ~/projects/linux/scripts/install-boot-theme.sh` (`--restore` to revert)
-- **Boot Workspace (3-Kitty Layout):** `~/projects/linux/scripts/boot-workspace.sh` (auto-runs on login: Fastfetch top-left, btop bottom-left, Antigravity right)
-- **Rollback to stock XFCE:** `~/projects/linux/scripts/restore-xfwm4.sh`
-- **Shortcuts Cheatsheet:** [`desktop/CHEATSHEET.md`](desktop/CHEATSHEET.md)
+## Stack
+- **Compositor & Display:** Niri (`niri-flake` + `pkgs.niri`), `greetd` + `tuigreet`, `waybar` (with MPD), `fuzzel`, `mako`, `swaybg`, `swaylock` + `swayidle`, `wl-clipboard`, `xwayland-satellite`
+- **Terminals:** Alacritty (primary) + `foot` (Sixel album art for `rmpc`)
+- **CLI & Browser:** monochrome bash git prompt, `btop` (`tokyo-black`), `fastfetch`, `yazi`, `librewolf` (`user.js` + `userChrome.css` + `userContent.css`)
+- **Audiophile Audio:** PipeWire (`44.1–384 kHz` dynamic clock, `resample.quality = 10`) + WirePlumber rule for **Jcally JM6 Pro (`CX31993+MAX97220`)** (`S32LE`, zero idle suspend) + `mpd` + `rmpc` (monochrome theme)
+- **ThinkPad T480 Hardware:** `tlp` (dual battery thresholds: `BAT0` 75–80%, `BAT1` 80–85%, USB audio excluded from autosuspend), `thinkfan` (`thinkpad_acpi fan_control=1`), `throttled`, Intel VA-API (`intel-media-driver`), `zramSwap`, `fstrim`
 
 ## Structure
 
-- [`dotfiles/`](dotfiles/) — Shell & CLI configs ([`kitty/kitty.conf`](dotfiles/kitty/kitty.conf), [`fastfetch/config.jsonc`](dotfiles/fastfetch/config.jsonc), [`btop/btop.conf`](dotfiles/btop/btop.conf), [`music/`](dotfiles/music/) MPD + rmpc).
-- [`desktop/`](desktop/) — Desktop WM, launcher, compositor, boot/shutdown themes, and cheatsheet ([`i3/config`](desktop/i3/config), [`i3/workspace-1-layout.json`](desktop/i3/workspace-1-layout.json), [`rofi/config.rasi`](desktop/rofi/config.rasi), [`picom/picom.conf`](desktop/picom/picom.conf), [`grub/tokyo-minimal/`](desktop/grub/tokyo-minimal/theme.txt), [`plymouth/tokyo-minimal/`](desktop/plymouth/tokyo-minimal/tokyo-minimal.script), [`CHEATSHEET.md`](desktop/CHEATSHEET.md)).
-- [`editors/`](editors/) — Editor & IDE setups (Neovim, VS Code, etc.).
-- [`packages/`](packages/) — Debian `apt` package lists ([`desktop-i3.txt`](packages/desktop-i3.txt)).
-- [`scripts/`](scripts/) — Setup and rollback scripts ([`install-i3-xfce.sh`](scripts/install-i3-xfce.sh), [`install-boot-theme.sh`](scripts/install-boot-theme.sh), [`boot-workspace.sh`](scripts/boot-workspace.sh), [`restore-xfwm4.sh`](scripts/restore-xfwm4.sh), [`setup-music.sh`](scripts/setup-music.sh)).
-- [`programming/`](programming/) — Programming toolchains, dev environment configs, and coding utilities.
+```text
+nixos/
+├── flake.nix                  # Flake inputs (nixpkgs-unstable, home-manager, niri-flake)
+├── flake.lock                 # Pinned input revisions
+├── configuration.nix          # Core system, PipeWire/WirePlumber audiophile config, greetd, fonts
+├── hardware-configuration.nix # Hardware & filesystems
+├── t480.nix                   # ThinkPad T480 power, thermals, fan curve, VA-API, zram
+├── home/
+│   ├── default.nix            # Home Manager entry point & session variables
+│   ├── niri.nix               # Niri layout, borders, startup apps, keybinds
+│   ├── wayland.nix            # Alacritty, foot, Waybar, Fuzzel, Mako, Swaylock
+│   ├── cli.nix                # Bash prompt & aliases, btop, fastfetch, yazi
+│   ├── music.nix              # MPD + rmpc
+│   └── librewolf.nix          # LibreWolf prefs & monochrome userChrome/userContent
+└── assets/
+    ├── decalius.jpg           # Wallpaper
+    ├── decalius-lock.png      # Lock screen image
+    ├── rmpc-config.ron        # rmpc 0.11.0 config
+    └── rmpc-monochrome.ron    # Pure B&W rmpc theme
+```
 
-## Black & White Desktop
-- i3: 1px borders, small gaps, black/white colours, bottom->top i3bar with MPD now-playing (desktop/i3status, scripts/i3status-mpd.sh); XFCE panel is quit on login.
-- LibreWolf: dark theme + tuned prefs (dotfiles/librewolf, symlink user.js and chrome/ into the profile).
-- Wallpaper: desktop/wallpapers/decalius.jpg
+## Key Shortcuts (Niri)
+- `Super + Enter` / `Super + T` — Alacritty
+- `Super + Shift + Enter` — 3-terminal layout (empty left, empty top-right, `rmpc` in `foot` bottom-right)
+- `Super + D` / `Super + Space` — Fuzzel launcher
+- `Super + O` — Yazi file manager
+- `Super + E` — Niri overview
+- `Super + B` — LibreWolf
+- `Super + Q` — Close window
+- `Super + F` / `Super + Shift + F` — Maximize to edges / True fullscreen
+- `Super + H/J/K/L` (or Arrows) — Focus · `Super + Shift + H/J/K/L` — Move
+- `Super + 1..9` — Workspaces · `Super + Shift + 1..9` — Move column to workspace
+- `Super + Shift + X` — Lock screen (`swaylock`) · `Print` — Screenshot
+
+## Apply
+
+```bash
+sudo cp -r nixos/* /etc/nixos/
+sudo nixos-rebuild switch --flake /etc/nixos#nixos
+```

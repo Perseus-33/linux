@@ -1,4 +1,0 @@
-:root { --toolbar-bgcolor:#000 !important; --lwt-accent-color:#000 !important; --toolbar-field-background-color:#111 !important; --arrowpanel-background:#000 !important; --tab-selected-bgcolor:#1a1a1a !important; --toolbar-color:#ddd !important; }
-#navigator-toolbox, #nav-bar, #TabsToolbar, #titlebar, #sidebar-box, toolbar { background:#000 !important; border-color:#222 !important; }
-#urlbar-background { background:#111 !important; border:1px solid #333 !important; }
-.tab-background[selected] { background:#1a1a1a !important; }
