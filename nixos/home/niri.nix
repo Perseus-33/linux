@@ -234,7 +234,7 @@ in {
       # Audio & brightness keys
       "XF86AudioRaiseVolume" = {
         allow-when-locked = true;
-        action = spawn "${pkgs.wireplumber}/bin/wpctl" "set-volume" "@DEFAULT_AUDIO_SINK@" "5%+";
+        action = spawn "${pkgs.wireplumber}/bin/wpctl" "set-volume" "-l" "1.0" "@DEFAULT_AUDIO_SINK@" "5%+";
       };
       "XF86AudioLowerVolume" = {
         allow-when-locked = true;

@@ -148,10 +148,6 @@
           key = "Uptime";
         }
         {
-          type = "packages";
-          key = "Packages";
-        }
-        {
           type = "wm";
           key = "WM";
         }

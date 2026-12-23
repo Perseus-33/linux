@@ -5,11 +5,14 @@
 }: {
   # Bootloader (systemd-boot EFI)
   boot.loader.systemd-boot.enable = true;
+  boot.loader.timeout = 0; # Hold Space during boot to show the menu
   boot.loader.efi.canTouchEfiVariables = true;
+  boot.initrd.systemd.enable = true;
 
   # Networking
   networking.hostName = "nixos";
   networking.networkmanager.enable = true;
+  systemd.services.NetworkManager-wait-online.enable = false;
 
   # Nix settings & Flakes
   nix.settings = {
