@@ -7,7 +7,7 @@ Minimal, bloat-free **NixOS (Flakes + Home Manager)** configuration for a **Leno
 - **Terminals:** Alacritty (primary) + `foot` (Sixel album art for `rmpc`)
 - **CLI & Browser:** monochrome bash git prompt, `btop` (`tokyo-black`), `fastfetch`, `yazi`, `librewolf` (`user.js` + `userChrome.css` + `userContent.css`)
 - **Audiophile Audio:** PipeWire (`44.1–384 kHz` dynamic clock, `resample.quality = 10`) + WirePlumber rule for **Jcally JM6 Pro (`CX31993+MAX97220`)** (`S32LE`, zero idle suspend) + `mpd` + `rmpc` (monochrome theme)
-- **ThinkPad T480 Hardware:** `tlp` (dual battery thresholds: `BAT0` 75–80%, `BAT1` 80–85%, USB audio excluded from autosuspend), `thinkfan` (`thinkpad_acpi fan_control=1`), `throttled`, Intel VA-API (`intel-media-driver`), `zramSwap`, `fstrim`
+- **ThinkPad T480 Hardware:** `tlp` (dual battery thresholds: `BAT0` 75–80%, `BAT1` 80–85%, USB audio excluded from autosuspend), `thinkfan` (`thinkpad_acpi fan_control=1`), `throttled`, Intel VA-API (`intel-media-driver`), `zswap` (`zstd` + shrinker), `fstrim`
 
 ## Structure
 
@@ -17,7 +17,7 @@ nixos/
 ├── flake.lock                 # Pinned input revisions
 ├── configuration.nix          # Core system, PipeWire/WirePlumber audiophile config, greetd, fonts
 ├── hardware-configuration.nix # Hardware & filesystems
-├── t480.nix                   # ThinkPad T480 power, thermals, fan curve, VA-API, zram
+├── t480.nix                   # ThinkPad T480 power, thermals, fan curve, VA-API, zswap
 ├── home/
 │   ├── default.nix            # Home Manager entry point & session variables
 │   ├── niri.nix               # Niri layout, borders, startup apps, keybinds

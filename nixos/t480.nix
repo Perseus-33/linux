@@ -18,10 +18,18 @@
   };
   environment.sessionVariables.LIBVA_DRIVER_NAME = "iHD";
 
-  # ZRAM compressed swap (much snappier on 8 GB RAM, less NVMe wear)
-  zramSwap = {
-    enable = true;
-    memoryPercent = 50;
+  # ZSWAP compressed RAM cache in front of the NVMe swap partition
+  # (evicts cold/incompressible pages to NVMe and preserves hibernation support)
+  zramSwap.enable = false;
+  boot.kernelParams = [
+    "zswap.enabled=1"
+    "zswap.compressor=zstd"
+    "zswap.max_pool_percent=25"
+    "zswap.shrinker_enabled=1"
+  ];
+  boot.kernel.sysctl = {
+    "vm.swappiness" = 60;
+    "vm.watermark_boost_factor" = 0;
   };
 
   # Periodic SSD TRIM & UPower (for WirePlumber/battery telemetry)

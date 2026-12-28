@@ -7,7 +7,6 @@
   boot.loader.systemd-boot.enable = true;
   boot.loader.timeout = 0; # Hold Space during boot to show the menu
   boot.loader.efi.canTouchEfiVariables = true;
-  boot.initrd.systemd.enable = true;
 
   # Networking
   networking.hostName = "nixos";
